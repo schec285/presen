@@ -1,0 +1,10 @@
+{
+  "name": "presen",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx serve . -l 8000"
+  },
+  "dependencies": {
+    "reveal.js": "^5.2.1"
+  }
+}

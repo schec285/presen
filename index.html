@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presentation</title>
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/plugin/highlight/monokai.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <section>
+          <h1>タイトル</h1>
+          <p>サブタイトル</p>
+        </section>
+
+        <section>
+          <h2>アジェンダ</h2>
+          <ul>
+            <li class="fragment">背景</li>
+            <li class="fragment">課題</li>
+            <li class="fragment">解決策</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>コードサンプル</h2>
+          <pre><code data-trim data-noescape class="language-javascript">
+const greet = (name) => {
+  console.log(`Hello, ${name}!`);
+};
+
+greet("World");
+          </code></pre>
+        </section>
+
+        <section>
+          <h2>まとめ</h2>
+          <p>ここにまとめを書く</p>
+          <aside class="notes">
+            スピーカーノート: ここに話す内容のメモを書く
+          </aside>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script src="node_modules/reveal.js/plugin/highlight/highlight.js"></script>
+    <script src="node_modules/reveal.js/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>
