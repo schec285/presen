@@ -14,15 +14,33 @@ reveal.jsを使ったテキストベースのプレゼン管理リポジトリ�
 npm install
 ```
 
+## ファイルの使い分け
+
+| 形式 | コマンド | 向いている用途 |
+|------|----------|--------------|
+| `.md` | `npm run md` | 通常のスライド。Markdownで手軽に書く |
+| `.html` | `npm start` | SVGアニメーションなどデザインに凝りたいとき |
+
+**基本は `.md` で書き、必要なときだけ `.html` に切り替える。**
+
 ## 使い方
 
-### 開発サーバー起動（ホットリロードあり）
+### Markdownスライドの起動（推奨）
+
+```bash
+npm run md
+```
+
+ブラウザで表示されるURLを開く（デフォルト: http://localhost:1948）。  
+`.md` ファイルを保存するとホットリロードされる。
+
+### HTMLスライドの起動
 
 ```bash
 npm start
 ```
 
-ブラウザで http://localhost:8000 を開く。
+ブラウザで http://localhost:8000 を開き、ファイル名を指定する（例: `http://localhost:8000/animation-demo.html`）。
 
 ### スライドの操作
 
@@ -40,72 +58,69 @@ npm start
 
 ```
 presen/
-├── index.html        # メインのスライドファイル
+├── vpn.md              # VPN入門スライド（Markdown）
+├── animation-demo.html # アニメーションデモ（HTML）
+├── index.html          # HTMLスライドのテンプレート
+├── チュートリアル.md    # アニメーション実装手順
 ├── package.json
 └── node_modules/
-    └── reveal.js/
 ```
 
-## スライドの書き方
+## Markdownスライドの書き方
 
-`index.html` の `<div class="slides">` 内に `<section>` タグでスライドを追加する。
+スライドの区切りは `---`。
 
 ### 基本構造
 
-```html
-<section>
-  <h2>スライドタイトル</h2>
-  <p>内容</p>
-</section>
+```markdown
+---
+title: スライドタイトル
+theme: black
+---
+
+# 1枚目
+
+内容
+
+---
+
+## 2枚目
+
+- 箇条書き
+- も使える
 ```
 
-### 縦方向のスライド（サブスライド）
+### フラグメント（順番表示）
 
-```html
-<section>
-  <section>親スライド</section>
-  <section>子スライド（↓で移動）</section>
-</section>
-```
-
-### コードブロック
-
-```html
-<section>
-  <pre><code data-trim data-noescape>
-const hello = "world";
-console.log(hello);
-  </code></pre>
-</section>
-```
-
-### アニメーション（フラグメント）
-
-```html
-<section>
-  <p class="fragment">最初に表示</p>
-  <p class="fragment fade-in">次に表示</p>
-  <p class="fragment highlight-red">その次に赤くなる</p>
-</section>
+```markdown
+- 最初から表示
+- 2番目に表示 <!-- .element: class="fragment" -->
+- 3番目に表示 <!-- .element: class="fragment" -->
 ```
 
 ### スピーカーノート
 
-```html
-<section>
-  <h2>タイトル</h2>
-  <aside class="notes">
-    ここに話す内容のメモを書く。聴衆には見えない。
-  </aside>
-</section>
+```markdown
+## スライドタイトル
+
+内容
+
+Note:
+ここに話す内容のメモを書く。聴衆には見えない。
 ```
 
-## テーマ変更
+### テーマ変更
 
-`index.html` の以下の行を変更する。
+ファイル先頭のフロントマターで指定する。
 
-```html
-<link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css">
+```markdown
+---
+theme: black
+---
 ```
 
 利用可能なテーマ: `black` / `white` / `league` / `beige` / `sky` / `night` / `serif` / `simple` / `solarized` / `moon` / `dracula`
+
+## HTMLスライドの書き方
+
+デザインに凝りたい場合のみ使用。詳細は `チュートリアル.md` を参照。

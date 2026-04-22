@@ -2,9 +2,13 @@
   "name": "presen",
   "version": "1.0.0",
   "scripts": {
-    "start": "npx serve . -l 8000"
+    "start": "npx serve . -l 8000",
+    "md": "reveal-md . --watch"
   },
   "dependencies": {
     "reveal.js": "^5.2.1"
+  },
+  "devDependencies": {
+    "reveal-md": "^6.1.2"
   }
 }
