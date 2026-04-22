@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VPN入門</title>
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/plugin/highlight/monokai.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- 1. タイトル -->
+        <section>
+          <h1>VPN入門</h1>
+          <p>仕組みからユースケースまでざっくり理解する</p>
+          <aside class="notes">
+            今日はVPNとは何か、なぜ使うのか、どう使うのかをざっくり説明します。
+          </aside>
+        </section>
+
+        <!-- 2. 普通の通信の話 -->
+        <section>
+          <h2>まず普通の通信を知る</h2>
+          <p>インターネット上のデータは<strong>素のまま</strong>多数のサーバーを経由して届く</p>
+          <br />
+          <p>あなた → ルーター → ISP → ... → 目的地</p>
+          <br />
+          <p class="fragment" style="color: #e74c3c;">途中で誰かに見られる可能性がある</p>
+          <aside class="notes">
+            まずVPNを理解する前に、普通の通信がどういうものかを押さえておく必要があります。
+            データは複数のサーバーを経由して届くため、暗号化されていない通信は途中で傍受できてしまいます。
+          </aside>
+        </section>
+
+        <!-- 3. VPNとは -->
+        <section>
+          <h2>VPNとは？</h2>
+          <p><strong>Virtual Private Network</strong></p>
+          <br />
+          <ul>
+            <li class="fragment">インターネット上に<strong>仮想の専用トンネル</strong>を作る技術</li>
+            <li class="fragment">トンネル内の通信は<strong>暗号化</strong>される</li>
+            <li class="fragment">外から中身は見えない</li>
+          </ul>
+          <aside class="notes">
+            VPNはVirtual Private Networkの略です。
+            公衆のインターネット回線を使いながら、あたかも専用線でつながっているかのような環境を作ります。
+          </aside>
+        </section>
+
+        <!-- 4. トンネリングのイメージ -->
+        <section>
+          <h2>トンネリングのイメージ</h2>
+          <br />
+          <p>VPNなし</p>
+          <p style="font-family: monospace;">あなた ──── 危険な道 ──── 目的地</p>
+          <br />
+          <p class="fragment">VPNあり</p>
+          <p class="fragment" style="font-family: monospace;">あなた ══[暗号化トンネル]══ 目的地</p>
+          <br />
+          <p class="fragment" style="color: #2ecc71;">トンネルの中身は外からは見えない</p>
+          <aside class="notes">
+            VPNのトンネリングとは、データをカプセル化して別のプロトコルで包むことです。
+            外から見るとトンネルを通っているとしかわからず、中のデータは暗号化されています。
+          </aside>
+        </section>
+
+        <!-- 5. VPNのメリット -->
+        <section>
+          <h2>VPNを使うメリット</h2>
+          <ul>
+            <li class="fragment">通信内容を<strong>盗聴から守る</strong></li>
+            <li class="fragment">IPアドレスを<strong>隠せる</strong>（プライバシー保護）</li>
+            <li class="fragment">地理的制限を<strong>回避できる</strong></li>
+            <li class="fragment">社内ネットワークに<strong>外から安全につなげる</strong></li>
+          </ul>
+          <aside class="notes">
+            主なメリットは4つです。特にリモートワークの文脈では社内ネットワークへの安全なアクセスが重要です。
+          </aside>
+        </section>
+
+        <!-- 6. 主なユースケース -->
+        <section>
+          <h2>主なユースケース</h2>
+          <table>
+            <thead>
+              <tr><th>シーン</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr class="fragment"><td>リモートワーク</td><td>社内システムへ安全にアクセス</td></tr>
+              <tr class="fragment"><td>フリーWi-Fi</td><td>カフェ等での通信を保護</td></tr>
+              <tr class="fragment"><td>海外出張</td><td>国内サービスを利用する</td></tr>
+              <tr class="fragment"><td>セキュリティ要件</td><td>通信ログの保護・コンプライアンス対応</td></tr>
+            </tbody>
+          </table>
+          <aside class="notes">
+            ユースケースは大きく4つ。エンジニアとして特に関わるのはリモートワークとセキュリティ要件の2つです。
+          </aside>
+        </section>
+
+        <!-- 7. VPNの種類 -->
+        <section>
+          <h2>VPNの主な種類</h2>
+          <ul>
+            <li class="fragment">
+              <strong>リモートアクセスVPN</strong><br />
+              <small>個人が社内ネットワーク等に接続する。最も一般的。</small>
+            </li>
+            <li class="fragment">
+              <strong>サイト間VPN（拠点間VPN）</strong><br />
+              <small>本社と支社など、拠点同士をつなぐ。企業向け。</small>
+            </li>
+            <li class="fragment">
+              <strong>商用VPNサービス</strong><br />
+              <small>NordVPN, ExpressVPNなど。プライバシー保護・IP隠蔽目的。</small>
+            </li>
+          </ul>
+          <aside class="notes">
+            VPNには大きく3種類あります。エンジニアとしてよく触れるのはリモートアクセスVPNです。
+          </aside>
+        </section>
+
+        <!-- 8. 注意点 -->
+        <section>
+          <h2>VPNの注意点</h2>
+          <ul>
+            <li class="fragment" style="color: #e74c3c;"><strong>万能ではない</strong> — 接続先サイト自体の問題は守れない</li>
+            <li class="fragment" style="color: #e74c3c;"><strong>速度が落ちる</strong> — 暗号化・迂回のオーバーヘッド</li>
+            <li class="fragment" style="color: #e74c3c;"><strong>VPNサービス自体を信頼する必要がある</strong> — ログを取っている業者も存在</li>
+            <li class="fragment" style="color: #e74c3c;"><strong>法的制限がある国もある</strong> — 渡航先のルールを確認</li>
+          </ul>
+          <aside class="notes">
+            VPNは万能な魔法ではありません。注意点もきちんと押さえておきましょう。
+          </aside>
+        </section>
+
+        <!-- 9. まとめ -->
+        <section>
+          <h2>まとめ</h2>
+          <ul>
+            <li class="fragment">VPNは通信を<strong>暗号化トンネル</strong>で守る技術</li>
+            <li class="fragment">盗聴防止・IP隠蔽・拠点間接続など幅広く使われる</li>
+            <li class="fragment">リモートワークでは<strong>ほぼ必須</strong>の技術</li>
+            <li class="fragment">万能ではない。目的に合った使い方が重要</li>
+          </ul>
+          <br />
+          <p class="fragment" style="color: #2ecc71;">VPNを正しく理解して、安全な通信を。</p>
+          <aside class="notes">
+            まとめです。VPNは現代のネットワーク運用において非常に重要な技術です。
+            仕組みを理解した上で適切に使いましょう。
+          </aside>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script src="node_modules/reveal.js/plugin/highlight/highlight.js"></script>
+    <script src="node_modules/reveal.js/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animation Demo</title>
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css" />
+    <style>
+      /* CSS アニメーション定義 */
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1);   opacity: 1; }
+        50%       { transform: scale(1.2); opacity: 0.7; }
+      }
+      @keyframes slide-in-left {
+        from { transform: translateX(-200px); opacity: 0; }
+        to   { transform: translateX(0);      opacity: 1; }
+      }
+      @keyframes draw {
+        from { stroke-dashoffset: 500; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50%       { transform: translateY(-15px); }
+      }
+
+      .spin    { animation: spin    2s linear infinite; }
+      .pulse   { animation: pulse   1.5s ease-in-out infinite; }
+      .float   { animation: float   2s ease-in-out infinite; }
+
+      .slide-in { animation: slide-in-left 0.8s ease-out forwards; }
+
+      .draw-path {
+        stroke-dasharray: 500;
+        stroke-dashoffset: 500;
+        animation: draw 2s ease forwards;
+      }
+
+      /* VPN図用スタイル */
+      .node {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 0.8em;
+      }
+      .node-pc     { background: #3498db; }
+      .node-vpn    { background: #2ecc71; }
+      .node-server { background: #e74c3c; }
+      .arrow { font-size: 1.5em; vertical-align: middle; margin: 0 8px; }
+
+      /* テーブルスタイル */
+      .reveal table th, .reveal table td {
+        font-size: 0.75em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- 1. タイトル -->
+        <section>
+          <h1>Animation Demo</h1>
+          <p>reveal.js でできるアニメーション紹介</p>
+        </section>
+
+        <!-- 2. フラグメント基本 -->
+        <section>
+          <h2>① フラグメント（順番表示）</h2>
+          <p>スペースキーを押すたびに要素が現れる</p>
+          <br />
+          <p class="fragment fade-in"   style="color:#3498db;">fade-in — ふわっと現れる</p>
+          <p class="fragment fade-up"   style="color:#2ecc71;">fade-up — 下から現れる</p>
+          <p class="fragment fade-right" style="color:#e67e22;">fade-right — 左から現れる</p>
+          <p class="fragment zoom-in"   style="color:#e74c3c;">zoom-in — ズームで現れる</p>
+          <aside class="notes">
+            fragment はスペースキーで順番に表示されます。クラス名でアニメーション種類を変えられます。
+          </aside>
+        </section>
+
+        <!-- 3. フラグメント × 強調 -->
+        <section>
+          <h2>② フラグメント × 強調変化</h2>
+          <p>既存の要素を変化させる</p>
+          <br />
+          <p id="hl-target" class="fragment highlight-red">highlight-red — 赤くなる</p>
+          <p class="fragment highlight-green">highlight-green — 緑になる</p>
+          <p class="fragment highlight-blue">highlight-blue — 青になる</p>
+          <p class="fragment strike">strike — 打ち消し線</p>
+          <aside class="notes">
+            highlight系は要素を強調するときに便利です。プレゼン中に「ここです」と指し示すような使い方ができます。
+          </aside>
+        </section>
+
+        <!-- 4. SVG フラグメント -->
+        <section>
+          <h2>③ SVG × フラグメント</h2>
+          <p>図の要素を順番に表示</p>
+          <svg width="700" height="250" viewBox="0 0 700 250">
+            <!-- PC -->
+            <rect x="30" y="90" width="100" height="70" rx="8" fill="#3498db" />
+            <text x="80" y="130" text-anchor="middle" fill="white" font-size="14" font-weight="bold">PC</text>
+
+            <!-- 矢印1 -->
+            <g class="fragment">
+              <line x1="130" y1="125" x2="240" y2="125" stroke="#aaa" stroke-width="3" marker-end="url(#arrow)" />
+              <text x="185" y="115" text-anchor="middle" fill="#aaa" font-size="12">通信</text>
+            </g>
+
+            <!-- VPN -->
+            <g class="fragment">
+              <rect x="240" y="90" width="120" height="70" rx="8" fill="#2ecc71" />
+              <text x="300" y="122" text-anchor="middle" fill="white" font-size="14" font-weight="bold">VPN</text>
+              <text x="300" y="142" text-anchor="middle" fill="white" font-size="11">サーバー</text>
+            </g>
+
+            <!-- 矢印2 -->
+            <g class="fragment">
+              <line x1="360" y1="125" x2="470" y2="125" stroke="#aaa" stroke-width="3" marker-end="url(#arrow)" />
+              <text x="415" y="115" text-anchor="middle" fill="#aaa" font-size="12">暗号化</text>
+            </g>
+
+            <!-- Web -->
+            <g class="fragment">
+              <rect x="470" y="90" width="120" height="70" rx="8" fill="#e74c3c" />
+              <text x="530" y="122" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Web</text>
+              <text x="530" y="142" text-anchor="middle" fill="white" font-size="11">サーバー</text>
+            </g>
+
+            <!-- 暗号化トンネル背景 -->
+            <g class="fragment">
+              <rect x="120" y="70" width="350" height="110" rx="12"
+                    fill="none" stroke="#f39c12" stroke-width="3" stroke-dasharray="10,5" />
+              <text x="295" y="60" text-anchor="middle" fill="#f39c12" font-size="13">暗号化トンネル</text>
+            </g>
+
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#aaa" />
+              </marker>
+            </defs>
+          </svg>
+          <aside class="notes">
+            SVGの各要素にfragmentクラスをつけることで、図を段階的に組み立てながら説明できます。
+          </aside>
+        </section>
+
+        <!-- 5. SVG パスアニメーション -->
+        <section>
+          <h2>④ SVG パスを描画するアニメーション</h2>
+          <p>stroke-dashoffset で線を「描く」演出</p>
+          <svg width="500" height="200" viewBox="0 0 500 200" style="margin: auto; display: block;">
+            <!-- グリッド線 -->
+            <line x1="50" y1="20"  x2="50"  y2="170" stroke="#555" stroke-width="1" />
+            <line x1="50" y1="170" x2="470" y2="170" stroke="#555" stroke-width="1" />
+            <!-- データ折れ線 -->
+            <polyline
+              class="draw-path"
+              points="50,150 110,120 180,130 240,80 310,90 370,40 440,60"
+              fill="none"
+              stroke="#2ecc71"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- ラベル -->
+            <text x="260" y="195" text-anchor="middle" fill="#aaa" font-size="13">時間</text>
+            <text x="15"  y="100" fill="#aaa" font-size="13" transform="rotate(-90,15,100)">値</text>
+          </svg>
+          <aside class="notes">
+            stroke-dashoffset を使うと、グラフの線が描かれていくような演出ができます。
+            スライドが表示されたタイミングで自動的に再生されます。
+          </aside>
+        </section>
+
+        <!-- 6. CSSアニメーション -->
+        <section>
+          <h2>⑤ CSS アニメーション</h2>
+          <div style="display: flex; justify-content: space-around; align-items: center; height: 200px;">
+            <!-- スピン -->
+            <div style="text-align: center;">
+              <svg class="spin" width="80" height="80" viewBox="0 0 80 80">
+                <path d="M40 5 L55 25 L75 25 L60 40 L67 62 L40 50 L13 62 L20 40 L5 25 L25 25 Z"
+                      fill="#f39c12" />
+              </svg>
+              <p style="font-size:0.6em; margin-top:8px;">spin</p>
+            </div>
+            <!-- パルス -->
+            <div style="text-align: center;">
+              <svg class="pulse" width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="30" fill="#e74c3c" />
+              </svg>
+              <p style="font-size:0.6em; margin-top:8px;">pulse</p>
+            </div>
+            <!-- フロート -->
+            <div style="text-align: center;">
+              <svg class="float" width="80" height="80" viewBox="0 0 80 80">
+                <rect x="10" y="10" width="60" height="60" rx="12" fill="#3498db" />
+                <text x="40" y="47" text-anchor="middle" fill="white" font-size="28">☁</text>
+              </svg>
+              <p style="font-size:0.6em; margin-top:8px;">float</p>
+            </div>
+          </div>
+          <aside class="notes">
+            CSS の @keyframes を使えば、回転・拡縮・浮遊など自由にアニメーションを定義できます。
+          </aside>
+        </section>
+
+        <!-- 7. 組み合わせ例（VPN説明） -->
+        <section>
+          <h2>⑥ 組み合わせ例</h2>
+          <p>フラグメント + CSS でストーリーを作る</p>
+          <br />
+          <div style="font-size: 0.85em;">
+            <span class="node node-pc">💻 あなた</span>
+            <span class="arrow fragment fade-in" data-fragment-index="1">🔓→</span>
+            <span class="fragment fade-in" data-fragment-index="1" style="color:#e74c3c;">危険！</span>
+            <br /><br />
+            <span class="fragment fade-in" data-fragment-index="2">
+              <span class="node node-pc">💻 あなた</span>
+              <span class="arrow">🔒</span>
+              <span class="node node-vpn pulse">🛡 VPN</span>
+              <span class="arrow">🔒</span>
+              <span class="node node-server">🌐 Web</span>
+            </span>
+            <br />
+            <p class="fragment fade-up" data-fragment-index="3" style="color:#2ecc71; margin-top: 20px;">
+              ✅ 暗号化トンネルで安全！
+            </p>
+          </div>
+          <aside class="notes">
+            フラグメントとCSSアニメーションを組み合わせることで、説明に合わせて図を段階的に展開できます。
+          </aside>
+        </section>
+
+        <!-- 8. まとめ -->
+        <section>
+          <h2>まとめ</h2>
+          <table>
+            <thead>
+              <tr><th>技術</th><th>用途</th><th>難易度</th></tr>
+            </thead>
+            <tbody>
+              <tr class="fragment"><td>fragment</td><td>順番表示・強調</td><td>★☆☆</td></tr>
+              <tr class="fragment"><td>SVG × fragment</td><td>図を段階的に構築</td><td>★★☆</td></tr>
+              <tr class="fragment"><td>SVG パスアニメ</td><td>グラフ描画演出</td><td>★★☆</td></tr>
+              <tr class="fragment"><td>CSS @keyframes</td><td>自由なアニメーション</td><td>★★★</td></tr>
+            </tbody>
+          </table>
+          <aside class="notes">
+            reveal.jsのアニメーションは、HTMLとCSSの知識があれば幅広く使えます。
+            まずfragmentから使い始めて、SVGやCSSアニメーションへ発展させていくと良いでしょう。
+          </aside>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script src="node_modules/reveal.js/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>
